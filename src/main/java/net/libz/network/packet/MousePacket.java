@@ -1,21 +1,21 @@
 package net.libz.network.packet;
 
-import net.minecraft.network.RegistryByteBuf;
-import net.minecraft.network.codec.PacketCodec;
-import net.minecraft.network.packet.CustomPayload;
-import net.minecraft.util.Identifier;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.Identifier;
 
-public record MousePacket(int mouseX, int mouseY) implements CustomPayload {
+public record MousePacket(int mouseX, int mouseY) implements CustomPacketPayload {
 
-    public static final CustomPayload.Id<MousePacket> PACKET_ID = new CustomPayload.Id<>(Identifier.of("libz", "mouse_packet"));
+    public static final CustomPacketPayload.Type<MousePacket> PACKET_ID = new CustomPacketPayload.Type<>(Identifier.fromNamespaceAndPath("libz", "mouse_packet"));
 
-    public static final PacketCodec<RegistryByteBuf, MousePacket> PACKET_CODEC = PacketCodec.of((value, buf) -> {
+    public static final StreamCodec<RegistryFriendlyByteBuf, MousePacket> PACKET_CODEC = StreamCodec.ofMember((value, buf) -> {
         buf.writeInt(value.mouseX);
         buf.writeInt(value.mouseY);
     }, buf -> new MousePacket(buf.readInt(), buf.readInt()));
 
     @Override
-    public Id<? extends CustomPayload> getId() {
+    public Type<? extends CustomPacketPayload> type() {
         return PACKET_ID;
     }
 

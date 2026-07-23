@@ -24,19 +24,13 @@
     ],
     "modmenu": [
       "net.libz.config.ModMenuIntegration"
-    ],
-    "emi": [
-      "net.libz.compat.LibzEmiPlugin"
-    ],
-    "rei_client": [
-      "net.libz.compat.LibzReiPlugin"
     ]
   },
   "mixins": [
     "libz.mixins.json"
   ],
   "depends": {
-    "java": ">=21",
+    "java": ">=25",
     "minecraft": "*",
     "fabric-api": ">=${fabric_version}",
     "fabricloader": ">=${loader_version}",

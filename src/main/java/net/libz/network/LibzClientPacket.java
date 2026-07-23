@@ -69,7 +69,7 @@ public class LibzClientPacket {
             int mouseX = payload.mouseX();
             int mouseY = payload.mouseY();
             context.client().execute(() -> {
-                ((MouseAccessor) context.client().mouse).setMousePosition(mouseX, mouseY);
+                ((MouseAccessor) context.client().mouseHandler).setMousePosition(mouseX, mouseY);
             });
         });
     }

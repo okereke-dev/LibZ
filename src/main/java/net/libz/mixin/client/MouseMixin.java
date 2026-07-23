@@ -5,26 +5,26 @@ import org.spongepowered.asm.mixin.Shadow;
 
 import net.fabricmc.api.Environment;
 import net.libz.access.MouseAccessor;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.MouseHandler;
+import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.EnvType;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.Mouse;
-import net.minecraft.client.util.InputUtil;
 
 @Environment(EnvType.CLIENT)
-@Mixin(Mouse.class)
+@Mixin(MouseHandler.class)
 public class MouseMixin implements MouseAccessor {
 
     @Shadow
-    private double x;
+    private double xpos;
     @Shadow
-    private double y;
+    private double ypos;
     @Shadow
-    private MinecraftClient client;
+    private Minecraft minecraft;
 
     @Override
     public void setMousePosition(int xPos, int yPos) {
-        this.x = xPos;
-        this.y = yPos;
-        InputUtil.setCursorParameters(this.client.getWindow().getHandle(), 212993, this.x, this.y);
+        this.xpos = xPos;
+        this.ypos = yPos;
+        InputConstants.grabOrReleaseMouse(this.minecraft.getWindow(), 212993, this.xpos, this.ypos);
     }
 }

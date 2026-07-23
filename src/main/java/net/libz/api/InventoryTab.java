@@ -1,15 +1,15 @@
 package net.libz.api;
 
-import net.minecraft.client.sound.PositionedSoundInstance;
-import net.minecraft.sound.SoundEvents;
 import org.jetbrains.annotations.Nullable;
 
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.item.ItemStack;
-import net.minecraft.text.Text;
-import net.minecraft.util.Identifier;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.item.ItemStack;
 
 /**
  * InventoryTab class to be extended to create a new tab for a screen.
@@ -23,7 +23,7 @@ import net.minecraft.util.Identifier;
 public class InventoryTab {
 
     private final Class<?>[] screenClasses;
-    private final Text title;
+    private final Component title;
     @Nullable
     private final Identifier texture;
     private final int preferedPos;
@@ -36,14 +36,14 @@ public class InventoryTab {
      * @param preferedPos   Number of the prefered position. 0 = far left.
      * @param screenClasses Screen class list of the inventory tab screen.
      */
-    public InventoryTab(Text title, @Nullable Identifier texture, int preferedPos, Class<?>... screenClasses) {
+    public InventoryTab(Component title, @Nullable Identifier texture, int preferedPos, Class<?>... screenClasses) {
         this.screenClasses = screenClasses;
         this.title = title;
         this.texture = texture;
         this.preferedPos = preferedPos;
     }
 
-    public Text getTitle() {
+    public Component getTitle() {
         return this.title;
     }
 
@@ -53,7 +53,7 @@ public class InventoryTab {
     }
 
     @Nullable
-    public ItemStack getItemStack(MinecraftClient client) {
+    public ItemStack getItemStack(Minecraft client) {
         return null;
     }
 
@@ -61,15 +61,15 @@ public class InventoryTab {
         return this.preferedPos;
     }
 
-    public boolean shouldShow(MinecraftClient client) {
+    public boolean shouldShow(Minecraft client) {
         return true;
     }
 
-    public void onClick(MinecraftClient client) {
-        client.getSoundManager().play(PositionedSoundInstance.master(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+    public void onClick(Minecraft client) {
+        client.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
     }
 
-    public boolean canClick(Class<?> screenClass, MinecraftClient client) {
+    public boolean canClick(Class<?> screenClass, Minecraft client) {
         return !isSelectedScreen(screenClass);
     }
 

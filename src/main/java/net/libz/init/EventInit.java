@@ -15,7 +15,7 @@ public class EventInit {
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
             // check local
             if (ConfigInit.CONFIG.syncConfig) {
-                if (server.isDedicated()) {
+                if (server.isDedicatedServer()) {
                     AutoConfigAccess.getHolders().forEach((data, holder) -> {
                         if (holder.getConfig() instanceof ConfigSync) {
                             ConfigSerializer<?> configSerializer = ((ConfigManager<?>) holder).getSerializer();

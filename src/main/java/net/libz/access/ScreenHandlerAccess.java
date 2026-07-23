@@ -1,6 +1,6 @@
 package net.libz.access;
 
-import net.minecraft.util.math.BlockPos;
+import net.minecraft.core.BlockPos;
 
 /**
  * Interface to set and get the BlockPos of a block entity in a ScreenHandler.
